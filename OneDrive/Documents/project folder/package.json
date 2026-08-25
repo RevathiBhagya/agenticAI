@@ -1,0 +1,13 @@
+{
+  "name": "agentflow-ai",
+  "version": "1.0.0",
+  "description": "Agentflow_AI - Autonomous Multi-Agent AI Operations and Visual Workflow Automation Platform",
+  "private": true,
+  "scripts": {
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "dev": "node -e \"const { spawn } = require('child_process'); const isWin = process.platform === 'win32'; const npm = isWin ? 'npm.cmd' : 'npm'; const options = { stdio: 'inherit', shell: isWin }; const s = spawn(npm, ['run', 'dev'], { cwd: 'server', ...options }); const c = spawn(npm, ['run', 'dev'], { cwd: 'client', ...options }); const stop = () => { s.kill(); c.kill(); process.exit(); }; process.on('SIGINT', stop); process.on('SIGTERM', stop);\"",
+    "build:client": "npm run build --prefix client",
+    "install:all": "npm install --prefix server && npm install --prefix client"
+  }
+}
